@@ -2,14 +2,14 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Alexander Friedrichsen",
-    "label": "Applied AI Engineer",
+    "label": "AI Engineer | RL Environments, Agent Evaluation & Sandbox Security",
     "email": "alex.p.friedrichsen@gmail.com",
     "phone": "1-802-922-8588",
     "url": "https://honestafblog.com/Portfolio/",
-    "summary": "Applied AI engineer who brings competitive intensity to production systems. World Champion card game player turned AI builder. Deployed a fine-tuned GPT vision pipeline projected to save $3M+ annually; designed a 12-agent orchestration platform with autoresearch, model routing, RAG-based retrieval, and automated quality gates. My skillset specializes in making correct generalizations from insufficient data. Published ML researcher (GECCO '23), full-stack Python/TypeScript/cloud. Open to relocation (NYC, SF).",
+    "summary": "AI engineer who builds the infrastructure that trains and evaluates AI agents: RL environments, deterministic verifiers, agent harnesses and sandbox security. Helped scale an RL environment platform from 500 to 10,000+ environments. Published ML researcher (GECCO '23) and World Champion card game player. Based in San Francisco.",
     "location": {
-      "city": "Burlington",
-      "region": "VT",
+      "city": "San Francisco",
+      "region": "CA",
       "countryCode": "US"
     },
     "profiles": [
@@ -27,16 +27,28 @@
   },
   "work": [
     {
+      "name": "Handshake AI",
+      "position": "Software Engineer, RL Environments",
+      "startDate": "2026-05-01",
+      "endDate": "2026-12-01",
+      "highlights": [
+        "Led an LLM-driven system that turns rubric guidance into deterministic Python verifiers for RL rollouts (thousands generated, tens to hundreds of checks each). Used DSPy to cut generation from 20 to 5 minutes; enabled a pilot that grew into a major production customer project",
+        "Found and helped fix a sandbox network-egress bypass; owned egress allowlists and built a company-wide emergency denylist",
+        "Wrote an agent harness from scratch that became the default for all projects, running 1,000+ hours of rollouts",
+        "Added in-sandbox tracing for long-running environments, cutting token spend by tens of thousands of dollars",
+        "Built a one-click export pipeline packaging environment images, tasks and rollouts into versioned customer deliverables, cutting per-problem export from 5-10 minutes to about 1",
+        "Built a Slack-based AI triage agent for alerts and operator questions; incident commander for a platform-wide rollout outage, recognized by the CTO"
+      ]
+    },
+    {
       "name": "Union Mutual",
       "position": "Data Scientist",
       "startDate": "2025-05-01",
-      "summary": "AI lead at a mutual insurance company. Built production LLM systems and drove organization-wide AI adoption.",
       "highlights": [
-        "Co-designed and deployed an AI inspection evaluation pipeline — fine-tuned GPT vision model processes property images against underwriter-designed rubrics, outputs structured risk assessments, and generates underwriter reports — projected to save $3M+ annually. Runs in automated batch mode across policies and on-demand per underwriter request",
-        "Restructured production codebases for LLM agent integration; established CI/CD, version control (GitHub), and isolated dev/prod environments",
-        "Led company-wide AI adoption: trained analytics team on agentic coding tools (Cursor, custom agents, MCP hooks), delivered company-wide lunch-and-learn demos, and represented the company at an agentic AI conference",
-        "Conduct exploratory modeling, feature engineering, and SQL querying across AWS (App Runner, Redshift, S3) to support business decision-making"
-      ]
+        "Built the company's first end-to-end AI pipeline: a fine-tuned GPT vision model scores property inspection images against underwriter rubrics and writes underwriter reports, projected to save $3M+ a year",
+        "Led company-wide AI adoption: trained the analytics team on agentic coding tools, set up CI/CD and isolated dev/prod environments, and ran company-wide demos"
+      ],
+      "endDate": "2026-05-01"
     },
     {
       "name": "Team Handshake Moxfield",
@@ -44,10 +56,8 @@
       "startDate": "2023-10-01",
       "highlights": [
         "Won the Wonders of the First World Championship; Top 8 at Pro Tour Karlov Manor (Magic: The Gathering, $500K prize pool events)",
-        "Built MTG Meta Analyzer — full-stack web app (JavaScript, Supabase, PostgreSQL) analyzing 20,000+ competitive match outcomes with ELO rating system, deployed at honestafblog.com",
-        "Designs and leads testing process for 16-hour/day, 7-day testing sprints ahead of major tournament events",
-        "Implemented Openclaw bot for automated organization and data gathering across team testing process",
-        "Brokered team sponsorships and coordinated international travel logistics for 15-person competitive roster"
+        "Built MTG Meta Analyzer - full-stack web app (JavaScript, Supabase, PostgreSQL) analyzing 20,000+ competitive match outcomes with ELO rating system, deployed at honestafblog.com",
+        "Designs and leads testing process for 16-hour/day, 7-day testing sprints ahead of major tournament events"
       ]
     },
     {
@@ -56,17 +66,8 @@
       "startDate": "2023-08-01",
       "endDate": "2024-05-01",
       "highlights": [
-        "Built multi-source Power BI data models with DAX aggregations, delivering weekly dashboards that drove labor and product line decisions for senior stakeholders",
-        "Architected internal staffing solutions using SharePoint and MS Access, serving 16,000 employees",
-        "Spearheaded ETL pipeline integrating financial data, enabling transition from manual Excel analysis to predictive analytics"
+        "Built multi-source Power BI data models with DAX aggregations, delivering weekly dashboards that drove labor and product line decisions for senior stakeholders"
       ]
-    },
-    {
-      "name": "Social Ecological Gaming and Simulation Lab",
-      "position": "Software Developer",
-      "startDate": "2022-08-01",
-      "endDate": "2023-07-01",
-      "highlights": []
     },
     {
       "name": "Vermont Department of Health",
@@ -104,15 +105,16 @@
     {
       "name": "AI Systems",
       "keywords": [
-        "LLM Integration",
-        "Agentic Workflows",
+        "RL Environments",
+        "Agent Evaluation",
+        "Deterministic Verifiers",
+        "LLM-as-Judge",
+        "DSPy",
+        "Agent Harnesses",
+        "Sandbox Security",
+        "Fine-Tuning",
         "RAG",
-        "Structured Extraction",
-        "LLM Fine-Tuning",
-        "Prompt Engineering",
-        "Computer Vision",
-        "Agent Orchestration",
-        "MCP (Model Context Protocol)"
+        "MCP"
       ]
     },
     {
@@ -120,24 +122,21 @@
       "keywords": [
         "Python",
         "TypeScript",
-        "JavaScript",
         "SQL",
-        "Full-Stack Development",
+        "Temporal",
+        "Redis",
         "Docker",
-        "CI/CD",
-        "Git/GitHub",
-        "Unit Testing"
+        "CI/CD (Buildkite)"
       ]
     },
     {
       "name": "Cloud & Data",
       "keywords": [
-        "AWS (App Runner, Redshift, S3)",
+        "AWS",
+        "Daytona",
+        "Datadog",
         "PostgreSQL",
-        "Supabase",
-        "Google BigQuery",
-        "Cloud Infrastructure",
-        "ETL Pipelines"
+        "BigQuery"
       ]
     },
     {
@@ -147,8 +146,7 @@
         "Scikit-learn",
         "A/B Testing",
         "Causal Inference",
-        "R",
-        "Power BI (DAX)"
+        "R"
       ]
     }
   ],
@@ -163,8 +161,22 @@
   ],
   "projects": [
     {
+      "name": "Hand-Written Poker Neural Network",
+      "url": "https://github.com/AlexanderFriedrichsen/handwritten-poker-net",
+      "description": "Neural network with weights derived from the rules of poker and zero training labels: 100% accuracy on the full 1,000,000-hand UCI test set with 393 non-zero parameters, beating trained MLP, XGBoost and LightGBM baselines.",
+      "highlights": [],
+      "keywords": [
+        "Neural Networks",
+        "Interpretability",
+        "Python",
+        "Benchmarking"
+      ],
+      "type": "application",
+      "startDate": "2026-11-01"
+    },
+    {
       "name": "Multi-Agent AI Orchestration System",
-      "description": "Production multi-agent system with 12 specialized AI agents coordinated through an Obsidian-backed knowledge vault. Self-improving via nightly research pipelines that mine X, Hacker News, and Reddit for agent-tooling advances and feed them back into the harness. Deterministic verification gates via hooks, parallel worktree isolation for concurrent code generation, and hybrid retrieval (BM25, dense vector, HyDE) over a 300-plus document knowledge base.",
+      "description": "12-agent orchestration system with nightly research pipelines that feed agent-tooling advances back into the harness, deterministic verification hooks, parallel worktree isolation and hybrid retrieval (BM25, dense, HyDE) over a 300+ document knowledge base.",
       "highlights": [],
       "keywords": [
         "LLM Agents",
@@ -180,7 +192,7 @@
   "meta": {
     "canonical": "https://honestafblog.com/Portfolio/resume/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-04-02",
+    "lastModified": "2026-12-09",
     "theme": "elegant"
   }
 }
