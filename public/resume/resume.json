@@ -34,8 +34,8 @@
       "highlights": [
         "Led an LLM-driven system that turns rubric guidance into deterministic Python verifiers for RL rollouts (thousands generated, tens to hundreds of checks each). Used DSPy to cut generation from 20 to 5 minutes; enabled a pilot that grew into a major production customer project",
         "Found and helped fix a sandbox network-egress bypass; owned egress allowlists and built a company-wide emergency denylist",
-        "Wrote an agent harness from scratch that became the default for all projects, running 1,000+ hours of rollouts",
-        "Added in-sandbox tracing for long-running environments, cutting token spend by tens of thousands of dollars",
+        "Wrote an agent harness from scratch, used as the default on several projects and running hundreds of hours of rollouts",
+        "Added in-sandbox tracing for long-running environments, making it possible to see where token spend was going",
         "Built a one-click export pipeline packaging environment images, tasks and rollouts into versioned customer deliverables, cutting per-problem export from 5-10 minutes to about 1",
         "Built a Slack-based AI triage agent for alerts and operator questions; incident commander for a platform-wide rollout outage, recognized by the CTO"
       ]
@@ -160,20 +160,6 @@
     }
   ],
   "projects": [
-    {
-      "name": "Hand-Written Poker Neural Network",
-      "url": "https://github.com/AlexanderFriedrichsen/handwritten-poker-net",
-      "description": "Neural network with weights derived from the rules of poker and zero training labels: 100% accuracy on the full 1,000,000-hand UCI test set with 393 non-zero parameters, beating trained MLP, XGBoost and LightGBM baselines.",
-      "highlights": [],
-      "keywords": [
-        "Neural Networks",
-        "Interpretability",
-        "Python",
-        "Benchmarking"
-      ],
-      "type": "application",
-      "startDate": "2026-11-01"
-    },
     {
       "name": "Multi-Agent AI Orchestration System",
       "description": "12-agent orchestration system with nightly research pipelines that feed agent-tooling advances back into the harness, deterministic verification hooks, parallel worktree isolation and hybrid retrieval (BM25, dense, HyDE) over a 300+ document knowledge base.",
