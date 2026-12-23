@@ -2,9 +2,24 @@
 import Layout from '../layouts/Layout.astro';
 import Desktop from '../components/desktop/Desktop.astro';
 import MobileFallback from '../components/desktop/MobileFallback.astro';
+import PersonJsonLd from '../components/PersonJsonLd.astro';
 ---
 
 <Layout title="Alex Friedrichsen — Portfolio">
+  <PersonJsonLd slot="head" />
+  {/*
+    Real links for AI agents and screen readers. The desktop opens everything
+    from script, and the boot and login overlays hide the rest, so without this
+    the page exposes no resume or project URL. Visually hidden and out of the
+    tab order: nothing changes on screen or for keyboard users.
+  */}
+  <nav class="text-links" aria-label="Text version and direct links">
+    <a href="/Portfolio/text/" tabindex="-1">Text version of this portfolio: work history, skills, projects and contact</a>
+    <a href="/Portfolio/resume/" tabindex="-1">Resume</a>
+    <a href="/Portfolio/resume/alex-friedrichsen-resume.pdf" tabindex="-1">Resume (PDF)</a>
+    <a href="https://honestafblog.com/mtg-skill-analyzer/" tabindex="-1">MTG Skill Analyzer</a>
+    <a href="/" tabindex="-1">Blog: honestAFblog</a>
+  </nav>
   {/*
     Phase A R5: the retro XP desktop is the ENTIRE site on ≥1024px + fine pointer.
     On smaller/coarse viewports, MobileFallback renders a zero-JS editorial page.
@@ -23,6 +38,16 @@ import MobileFallback from '../components/desktop/MobileFallback.astro';
 </Layout>
 
 <style>
+  .text-links {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   /* Retro desktop section gating: ≥1024px + fine pointer = island, else fallback. */
   .desktop-section .desktop-only { display: none; }
   .desktop-section .mobile-only  { display: block; }

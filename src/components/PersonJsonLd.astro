@@ -1,0 +1,35 @@
+---
+// schema.org/Person for search engines and AI agents. Invisible to people.
+// Facts come from the published resume data and the About Me contact list, so
+// there is nothing to keep in sync here. The resume's phone and personal email
+// are deliberately not read.
+import about from "./desktop/data/about.json";
+import resume from "../../public/resume/resume.json";
+
+const contact = (label: string) =>
+  about.contact.find((c) => c.startsWith(`${label}: `))?.slice(label.length + 2);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: about.name,
+  alternateName: resume.basics.name,
+  jobTitle: resume.basics.label.split(" | ")[0],
+  description: resume.basics.summary,
+  url: "https://honestafblog.com/Portfolio/",
+  email: contact("Email"),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: resume.basics.location.city,
+    addressRegion: resume.basics.location.region,
+    addressCountry: resume.basics.location.countryCode,
+  },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Vermont" },
+  knowsAbout: resume.skills.flatMap((s) => s.keywords),
+  sameAs: [contact("GitHub"), contact("LinkedIn"), contact("X / Twitter")],
+};
+// "<" is escaped so no string can close the script tag early.
+const json = JSON.stringify(person).replace(/</g, "\\u003c");
+---
+
+<script is:inline type="application/ld+json" set:html={json} />

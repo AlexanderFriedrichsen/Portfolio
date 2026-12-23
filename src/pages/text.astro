@@ -1,0 +1,137 @@
+---
+// Plain-text twin of the retro desktop, for AI agents, screen readers and
+// anyone who wants the facts without the XP login. Static HTML, zero JS.
+// Everything is read from the same JSON the desktop uses, plus the published
+// resume data, so it cannot drift from either. The resume's phone and personal
+// email are deliberately left out; they stay on the resume page itself.
+import { getCollection } from "astro:content";
+import Layout from "../layouts/Layout.astro";
+import PersonJsonLd from "../components/PersonJsonLd.astro";
+import about from "../components/desktop/data/about.json";
+import agents from "../components/desktop/data/agents.json";
+import icons from "../components/desktop/data/icons.json";
+import llc from "../components/desktop/data/llc.json";
+import tools from "../components/desktop/data/tools.json";
+import resume from "../../public/resume/resume.json";
+
+const research = (await getCollection("research")).sort((a, b) =>
+  a.data.published < b.data.published ? 1 : -1,
+);
+const mtgUrl = icons.find((i) => i.id === "mtg-analyzer")?.href;
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// "2026-05-01" -> "May 2026", without Date and its timezone shifts.
+const month = (iso?: string) => {
+  if (!iso) return "present";
+  const [y, m] = iso.split("-");
+  return `${MONTHS[Number(m) - 1]} ${y}`;
+};
+// "Email: x" -> ["Email", "x"]
+const contact = about.contact.map((c) => {
+  const at = c.indexOf(": ");
+  return { label: c.slice(0, at), value: c.slice(at + 2) };
+});
+---
+
+<Layout
+  title="Alex Friedrichsen — Portfolio (text version)"
+  description="Text version of Alex Friedrichsen's portfolio: background, work history, education, skills, projects, research notes and contact."
+  path="/Portfolio/text/"
+>
+  <PersonJsonLd slot="head" />
+  <main class="text-page">
+    <h1>{about.name}</h1>
+    <p>{resume.basics.label}. {resume.basics.location.city}, {resume.basics.location.region}.</p>
+    <p>{resume.basics.summary}</p>
+    <p>
+      This is the text version of <a href="/Portfolio/">the portfolio</a>, which is an
+      interactive Windows XP-style desktop.
+    </p>
+
+    <h2>Links</h2>
+    <ul>
+      <li><a href="/Portfolio/resume/">Resume</a> (<a href="/Portfolio/resume/alex-friedrichsen-resume.pdf">PDF</a>)</li>
+      <li><a href={mtgUrl}>MTG Skill Analyzer</a></li>
+      <li><a href="/">Blog: honestAFblog</a></li>
+    </ul>
+
+    <h2>Contact</h2>
+    <ul>
+      {contact.map(({ label, value }) => (
+        <li>{label}: <a href={value.includes("@") ? `mailto:${value}` : value}>{value}</a></li>
+      ))}
+    </ul>
+
+    <h2>Work history</h2>
+    {resume.work.map((w) => (
+      <section>
+        <h3>{w.position}, {w.name}</h3>
+        <p>{month(w.startDate)} to {month(w.endDate)}</p>
+        {w.highlights.length > 0 && <ul>{w.highlights.map((h) => <li>{h}</li>)}</ul>}
+      </section>
+    ))}
+
+    <h2>Education</h2>
+    <ul>
+      {resume.education.map((e) => (
+        <li>{e.studyType} {e.area}, {e.institution}, {month(e.startDate)} to {month(e.endDate)}</li>
+      ))}
+    </ul>
+
+    <h2>Skills</h2>
+    <ul>
+      {resume.skills.map((s) => <li>{s.name}: {s.keywords.join(", ")}</li>)}
+    </ul>
+
+    <h2>Projects and publications</h2>
+    <ul>
+      {resume.projects.map((p) => <li>{p.name}: {p.description}</li>)}
+      {resume.publications.map((p) => (
+        <li>{p.name}, {p.publisher}, {month(p.releaseDate)}. {p.summary}</li>
+      ))}
+    </ul>
+
+    <h2>Research notes</h2>
+    <ul>
+      {research.map((r) => (
+        <li>
+          <a href={`/Portfolio/research/${r.slug}/`}>{r.data.title}</a> ({r.data.published}): {r.data.summary}
+        </li>
+      ))}
+    </ul>
+
+    <h2>About me</h2>
+    <p>{about.tagline}</p>
+    {about.professional.map((p) => <p>{p}</p>)}
+    <h3>Why this site</h3>
+    {about.why_this_site.map((p) => <p>{p}</p>)}
+    <h3>Off the keyboard</h3>
+    {about.personal.map((p) => <p>{p}</p>)}
+
+    <h2>The agent team</h2>
+    <p>Twelve specialist agents. One human running the pipeline.</p>
+    <ul>
+      {agents.map((a) => <li>{a.name}, {a.role}: {a.desc}</li>)}
+    </ul>
+
+    <h2>Tools I've tried</h2>
+    <ul>
+      {tools.map((t) => <li>{t.tool} ({t.category}), {t.rating} out of 5: {t.notes}</li>)}
+    </ul>
+
+    <h2>{llc.name}</h2>
+    <p>{llc.body}</p>
+  </main>
+</Layout>
+
+<style>
+  /* Layout paints the body XP blue on desktop, so this page brings its own. */
+  .text-page {
+    min-height: 100vh;
+    padding: 3rem max(1.5rem, calc(50vw - 360px));
+    background: var(--bg);
+  }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.2; }
+  h2 { margin: 2.5rem 0 0.8rem; }
+  li { margin: 0.4rem 0; }
+</style>
