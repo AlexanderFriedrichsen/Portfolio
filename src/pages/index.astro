@@ -6,6 +6,17 @@ import PersonJsonLd from '../components/PersonJsonLd.astro';
 ---
 
 <Layout title="Alex Friedrichsen — Portfolio">
+  {/*
+    Phones and other screens that can't run the XP desktop go to the resume.
+    Inline in <head> so it runs before anything paints; replace() keeps the
+    Back button working. The query is the same gate the desktop uses below.
+    MobileFallback stays in the page for visitors and agents without scripts.
+  */}
+  <script is:inline slot="head">
+    if (!window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) {
+      window.location.replace('/Portfolio/resume/');
+    }
+  </script>
   <PersonJsonLd slot="head" />
   {/*
     Real links for AI agents and screen readers. The desktop opens everything
@@ -22,7 +33,8 @@ import PersonJsonLd from '../components/PersonJsonLd.astro';
   </nav>
   {/*
     Phase A R5: the retro XP desktop is the ENTIRE site on ≥1024px + fine pointer.
-    On smaller/coarse viewports, MobileFallback renders a zero-JS editorial page.
+    Smaller/coarse viewports are sent to the resume by the script in <head>;
+    MobileFallback is the zero-JS editorial page left for when scripts are off.
     All legacy editorial movements (triptych/beats/agent-grid/footer) were
     removed in R5 Fix 2 — they were not referenced by either experience and
     were causing a visible flash during the restart fade.
