@@ -248,6 +248,35 @@ export function DesktopGlyph({ kind, small = false }: Props) {
           </text>
         </svg>
       );
+    case "glasshand":
+      // Two glass-blue cards, one face up with a hall archway on it.
+      return (
+        <svg {...common}>
+          <rect
+            x="4"
+            y="7"
+            width="17"
+            height="24"
+            rx="2.5"
+            transform="rotate(-12 12 19)"
+            fill="#86a9b3"
+            stroke="#14303a"
+            strokeWidth="1.5"
+          />
+          <g transform="rotate(10 23 17)" stroke="#14303a">
+            <rect
+              x="15"
+              y="5"
+              width="17"
+              height="24"
+              rx="2.5"
+              fill="#f6fbfc"
+              strokeWidth="1.5"
+            />
+            <path d="M19 23v-7a5 5 0 0 1 10 0v7z" fill="#ff8d6b" />
+          </g>
+        </svg>
+      );
     case "fate":
       // Fate uses a raster icon from the game (the only bitmap glyph in this
       // set). Rendered as an <img> instead of inline SVG. BASE_URL-templated.

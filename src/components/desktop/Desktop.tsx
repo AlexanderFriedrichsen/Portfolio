@@ -393,6 +393,12 @@ export default function Desktop() {
                   "_blank",
                   "noopener",
                 );
+              else if (action === "glasshand")
+                window.open(
+                  "https://honestafblog.com/glasshand/",
+                  "_blank",
+                  "noopener",
+                );
               else if (action === "resume")
                 window.open("/Portfolio/resume/", "_blank", "noopener");
               // System
@@ -831,6 +837,7 @@ type StartAction =
   | "agent-team"
   | "research-vault"
   | "mtg-analyzer"
+  | "glasshand"
   | "logoff"
   | "shutdown";
 
@@ -854,6 +861,12 @@ const SM_RIGHT: StartItem[] = [
     action: "mtg-analyzer",
     label: "MTG Skill Analyzer",
     iconKey: "mtg",
+    external: true,
+  },
+  {
+    action: "glasshand",
+    label: "Glasshand",
+    iconKey: "glasshand",
     external: true,
   },
   { action: "resume", label: "Resume", iconKey: "resume", external: true },
