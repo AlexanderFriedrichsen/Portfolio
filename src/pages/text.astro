@@ -18,6 +18,7 @@ const research = (await getCollection("research")).sort((a, b) =>
   a.data.published < b.data.published ? 1 : -1,
 );
 const mtgUrl = icons.find((i) => i.id === "mtg-analyzer")?.href;
+const glasshandUrl = icons.find((i) => i.id === "glasshand")?.href;
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 // "2026-05-01" -> "May 2026", without Date and its timezone shifts.
@@ -52,6 +53,7 @@ const contact = about.contact.map((c) => {
     <ul>
       <li><a href="/Portfolio/resume/">Resume</a> (<a href="/Portfolio/resume/alex-friedrichsen-resume.pdf">PDF</a>)</li>
       <li><a href={mtgUrl}>MTG Skill Analyzer</a></li>
+      <li><a href={glasshandUrl}>Glasshand</a>, a two-player card game</li>
       <li><a href="/">Blog: honestAFblog</a></li>
     </ul>
 

@@ -33,6 +33,15 @@
     "iconKey": "mtg"
   },
   {
+    "id": "glasshand",
+    "label": "Glasshand",
+    "kind": "link",
+    "href": "https://honestafblog.com/glasshand/",
+    "external": true,
+    "extBadge": true,
+    "iconKey": "glasshand"
+  },
+  {
     "id": "fate",
     "label": "Fate",
     "kind": "window",
