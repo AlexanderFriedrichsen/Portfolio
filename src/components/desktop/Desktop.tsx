@@ -9,10 +9,10 @@ import LoginScreen from "./boot/LoginScreen";
 import WelcomeBalloon from "./boot/WelcomeBalloon";
 import { useBootSequence } from "./boot/useBootSequence";
 import { audioManager } from "./boot/audioManager";
-import AgentTeam from "./windows/AgentTeam";
 import ResearchVault from "./windows/ResearchVault";
 import AboutMe from "./windows/AboutMe";
-import HonestAlexFLLC from "./windows/HonestAlexFLLC";
+import Projects from "./windows/Projects";
+import Blog from "./windows/Blog";
 import Fate from "./windows/Fate";
 import Wow from "./windows/Wow";
 import iconsData from "./data/icons.json";
@@ -25,7 +25,11 @@ import { DesktopGlyph } from "./xp-icons";
 // Refactors that insert a wrapper here MUST re-verify drag bounds.
 // ───────────────────────────────────────────────────────────────────────────
 
-type WindowId = "agent-team" | "research-vault" | "about-me" | "llc";
+type WindowId =
+  | "research-vault"
+  | "about-me"
+  | "projects"
+  | "blog";
 
 type WindowDef = {
   id: WindowId;
@@ -49,13 +53,6 @@ const WINDOW_META: Record<
     defaultSize: { width: 680, height: 640 },
     minSize: { width: 480, height: 420 },
   },
-  "agent-team": {
-    id: "agent-team",
-    title: "Agent Team — 12 specialists",
-    defaultPos: { x: 260, y: 90 },
-    defaultSize: { width: 760, height: 520 },
-    minSize: { width: 520, height: 360 },
-  },
   "research-vault": {
     id: "research-vault",
     title: "Research Vault",
@@ -63,12 +60,19 @@ const WINDOW_META: Record<
     defaultSize: { width: 820, height: 520 },
     minSize: { width: 560, height: 360 },
   },
-  llc: {
-    id: "llc",
-    title: "HonestAlexF LLC — Company Info",
-    defaultPos: { x: 300, y: 100 },
-    defaultSize: { width: 460, height: 260 },
-    minSize: { width: 360, height: 200 },
+  projects: {
+    id: "projects",
+    title: "Projects",
+    defaultPos: { x: 240, y: 60 },
+    defaultSize: { width: 640, height: 560 },
+    minSize: { width: 420, height: 320 },
+  },
+  blog: {
+    id: "blog",
+    title: "Blog — honestAFblog",
+    defaultPos: { x: 210, y: 40 },
+    defaultSize: { width: 800, height: 600 },
+    minSize: { width: 560, height: 360 },
   },
 };
 
@@ -239,15 +243,12 @@ export default function Desktop() {
       ...WINDOW_META["about-me"],
       render: () => <AboutMe initialTab={aboutInitialTab} />,
     },
-    "agent-team": {
-      ...WINDOW_META["agent-team"],
-      render: () => <AgentTeam />,
-    },
     "research-vault": {
       ...WINDOW_META["research-vault"],
       render: () => <ResearchVault />,
     },
-    llc: { ...WINDOW_META.llc, render: () => <HonestAlexFLLC /> },
+    projects: { ...WINDOW_META.projects, render: () => <Projects /> },
+    blog: { ...WINDOW_META.blog, render: () => <Blog /> },
   };
 
   // D5: live clock. Gated: only run on desktop viewport — no point burning
@@ -383,9 +384,10 @@ export default function Desktop() {
               } else if (action === "contact") {
                 setAboutInitialTab("contact");
                 openWindow("about-me");
-              } else if (action === "agent-team") openWindow("agent-team");
-              else if (action === "research-vault")
+              } else if (action === "research-vault")
                 openWindow("research-vault");
+              else if (action === "projects") openWindow("projects");
+              else if (action === "blog") openWindow("blog");
               // External
               else if (action === "mtg-analyzer")
                 window.open(
@@ -396,6 +398,12 @@ export default function Desktop() {
               else if (action === "glasshand")
                 window.open(
                   "https://honestafblog.com/glasshand/",
+                  "_blank",
+                  "noopener",
+                );
+              else if (action === "own-hand")
+                window.open(
+                  "https://honestafblog.com/in-your-own-hand/",
                   "_blank",
                   "noopener",
                 );
@@ -834,10 +842,12 @@ type StartAction =
   | "about"
   | "resume"
   | "contact"
-  | "agent-team"
   | "research-vault"
   | "mtg-analyzer"
   | "glasshand"
+  | "own-hand"
+  | "projects"
+  | "blog"
   | "logoff"
   | "shutdown";
 
@@ -853,7 +863,8 @@ type StartItem = {
 const SM_LEFT: StartItem[] = [
   { action: "about", label: "About Me", iconKey: "user" },
   { action: "contact", label: "Contact", iconKey: "user" },
-  { action: "agent-team", label: "Agent Team", iconKey: "agents" },
+  { action: "projects", label: "Projects", iconKey: "projects" },
+  { action: "blog", label: "Blog", iconKey: "blog" },
   { action: "research-vault", label: "Research Vault", iconKey: "folder" },
 ];
 const SM_RIGHT: StartItem[] = [
@@ -867,6 +878,12 @@ const SM_RIGHT: StartItem[] = [
     action: "glasshand",
     label: "Glasshand",
     iconKey: "glasshand",
+    external: true,
+  },
+  {
+    action: "own-hand",
+    label: "In your own hand",
+    iconKey: "own-hand",
     external: true,
   },
   { action: "resume", label: "Resume", iconKey: "resume", external: true },

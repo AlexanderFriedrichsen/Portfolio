@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Desktop from '../components/desktop/Desktop.astro';
 import MobileFallback from '../components/desktop/MobileFallback.astro';
 import PersonJsonLd from '../components/PersonJsonLd.astro';
+import projects from '../components/desktop/data/projects.json';
 ---
 
 <Layout title="Alex Friedrichsen — Portfolio">
@@ -28,9 +29,8 @@ import PersonJsonLd from '../components/PersonJsonLd.astro';
     <a href="/Portfolio/text/" tabindex="-1">Text version of this portfolio: work history, skills, projects and contact</a>
     <a href="/Portfolio/resume/" tabindex="-1">Resume</a>
     <a href="/Portfolio/resume/alex-friedrichsen-resume.pdf" tabindex="-1">Resume (PDF)</a>
-    <a href="https://honestafblog.com/mtg-skill-analyzer/" tabindex="-1">MTG Skill Analyzer</a>
-    <a href="https://honestafblog.com/glasshand/" tabindex="-1">Glasshand, a two-player card game</a>
-    <a href="/" tabindex="-1">Blog: honestAFblog</a>
+    {projects.map((p) => <a href={p.url} tabindex="-1">{p.name}</a>)}
+    <a href="/archive/" tabindex="-1">Blog posts</a>
   </nav>
   {/*
     Phase A R5: the retro XP desktop is the ENTIRE site on ≥1024px + fine pointer.

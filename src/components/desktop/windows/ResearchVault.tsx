@@ -1,14 +1,10 @@
 import React, { useMemo, useState } from "react";
 import index from "../data/research-index.json";
 import tools from "../data/tools.json";
-import { FolderSmall, FileSmall, FileLockedSmall } from "../icons";
+import { FolderSmall, FileSmall } from "../icons";
+import AgentTeam from "./AgentTeam";
 
-// Discriminated union: published entries have date + readMin, stubs do not.
-// JSON's inferred type collapses these into "all optional" which loses the
-// narrowing in the preview pane below. Declare explicitly so TS enforces the
-// shape we actually wrote in research-index.json.
-type PublishedEntry = {
-  status: "published";
+type Entry = {
   slug: string;
   category: string;
   title: string;
@@ -16,17 +12,9 @@ type PublishedEntry = {
   published: string;
   readMin: number;
 };
-type StubEntry = {
-  status: "stub";
-  slug: string;
-  category: string;
-  title: string;
-  summary: string;
-};
-type Entry = PublishedEntry | StubEntry;
-const entries = index as Entry[];
+const entries: Entry[] = index;
 
-type SectionId = "research" | "tools";
+type SectionId = "research" | "tools" | "archive";
 
 function stars(n: number) {
   return "★★★★★☆☆☆☆☆".slice(5 - n, 10 - n);
@@ -36,12 +24,6 @@ function stars(n: number) {
 // CEO review folded it into Research Vault so the desktop isn't cluttered
 // with a second content vault. Implementation: a section toggle that swaps
 // between the tree/preview explorer (research) and the tools table.
-// 2026-04-15: Vault expanded from 4 to 40 entries (8 categories) as a
-// curated crash course. Most are stubs — visible in the tree, summary in
-// the preview, no published markdown. Stubs render a locked-state preview
-// (no "Open full article" link) and a distinct leaf icon so the user can
-// scan the rail and instantly see what's actually readable.
-// Group flat index by category. Plain <nav> + grouped lists per Cipher punch list #4
 // (the "honest" downgrade from full tree ARIA — every leaf is a real <button>).
 export default function ResearchVault() {
   const [section, setSection] = useState<SectionId>("research");
@@ -52,14 +34,6 @@ export default function ResearchVault() {
     }
     return out;
   }, []);
-  const publishedCount = useMemo(
-    () => entries.filter((e) => e.status === "published").length,
-    [],
-  );
-  const stubCount = useMemo(
-    () => entries.filter((e) => e.status === "stub").length,
-    [],
-  );
   // D5: guard empty-index crash — null-safe initial state + conditional preview.
   const [selected, setSelected] = useState<Entry | null>(entries[0] ?? null);
 
@@ -89,6 +63,17 @@ export default function ResearchVault() {
             Tools I've Tried
           </button>
         </li>
+        <li>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={section === "archive"}
+            tabIndex={section === "archive" ? 0 : -1}
+            onClick={() => setSection("archive")}
+          >
+            Archive
+          </button>
+        </li>
       </menu>
 
       {section === "research" && (
@@ -99,7 +84,6 @@ export default function ResearchVault() {
               <>
                 {" "}
                 › {selected.category} › {selected.slug}.md
-                {selected.status === "stub" && " (local only)"}
               </>
             )}
           </div>
@@ -114,24 +98,15 @@ export default function ResearchVault() {
                   <ul>
                     {items.map((e) => {
                       const isSel = selected?.slug === e.slug;
-                      const isStub = e.status === "stub";
-                      const cls =
-                        "tree-item" +
-                        (isSel ? " selected" : "") +
-                        (isStub ? " tree-item--stub" : "");
+                      const cls = "tree-item" + (isSel ? " selected" : "");
                       return (
                         <li key={e.slug}>
                           <button
                             type="button"
                             className={cls}
                             onClick={() => setSelected(e)}
-                            aria-label={
-                              isStub
-                                ? `${e.slug}.md, not yet published`
-                                : undefined
-                            }
                           >
-                            {isStub ? <FileLockedSmall /> : <FileSmall />}
+                            <FileSmall />
                             {e.slug}.md
                           </button>
                         </li>
@@ -147,41 +122,21 @@ export default function ResearchVault() {
                   <h2>{selected.title}</h2>
                   <div className="meta">
                     research/{selected.category}
-                    {selected.status === "published" && (
-                      <>
-                        {" "}
-                        · published {selected.published} · {selected.readMin}{" "}
-                        min read
-                      </>
-                    )}
-                    {selected.status === "stub" && <> · locked</>}
+                    {" "}
+                    · published {selected.published} · {selected.readMin} min
+                    read
                   </div>
                   <p>{selected.summary}</p>
-                  {selected.status === "published" ? (
-                    <p>
-                      <a
-                        className="preview-open"
-                        href={`${import.meta.env.BASE_URL}research/${selected.slug}`}
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        Open full article →
-                      </a>
-                    </p>
-                  ) : (
-                    <aside
-                      className="preview-locked"
-                      role="note"
-                      aria-label="Locked entry"
+                  <p>
+                    <a
+                      className="preview-open"
+                      href={`${import.meta.env.BASE_URL}research/${selected.slug}/`}
+                      target="_blank"
+                      rel="noopener"
                     >
-                      <strong>Local only.</strong>
-                      <p>
-                        This is a note in my working vault that hasn't been
-                        polished for publication. Summary above is accurate; the
-                        full piece will ship here when it's ready.
-                      </p>
-                    </aside>
-                  )}
+                      Open full article →
+                    </a>
+                  </p>
                 </>
               ) : (
                 <p className="empty">No research entries yet.</p>
@@ -190,15 +145,16 @@ export default function ResearchVault() {
           </div>
           <div className="status-bar">
             <p className="status-bar-field">
-              {publishedCount} published · {stubCount} stubs
+              {entries.length} notes
             </p>
             <p className="status-bar-field">
               {selected ? "1 selected" : "0 selected"}
             </p>
-            <p className="status-bar-field">12 KB</p>
           </div>
         </>
       )}
+
+      {section === "archive" && <AgentTeam />}
 
       {section === "tools" && (
         <>

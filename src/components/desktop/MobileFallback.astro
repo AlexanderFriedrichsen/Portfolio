@@ -7,7 +7,7 @@
 import { getCollection } from "astro:content";
 import agents from "./data/agents.json";
 import about from "./data/about.json";
-import llc from "./data/llc.json";
+import projects from "./data/projects.json";
 import tools from "./data/tools.json";
 
 const research = (await getCollection("research")).sort(
@@ -16,17 +16,18 @@ const research = (await getCollection("research")).sort(
 ---
 
 <div class="mf-root">
-  <!-- Agent Team -->
-  <article class="mf-card" id="mf-agents">
+  <!-- Projects -->
+  <article class="mf-card" id="mf-projects">
     <header class="mf-card-h">
-      <h3>The Agent Team</h3>
-      <p class="mf-sub">Twelve specialist agents. One human running the pipeline.</p>
+      <h3>Projects</h3>
+      <p class="mf-sub">For writing, see the <a href="/archive/">blog posts</a>.</p>
     </header>
-    <ul class="mf-agent-list">
-      {agents.map((a) => (
+    <ul class="mf-research-list">
+      {projects.map((p) => (
         <li>
-          <div class="mf-agent-name">{a.name} <span class="mf-agent-role">— {a.role}</span></div>
-          <p class="mf-agent-desc">{a.desc}</p>
+          <a class="mf-research-title" href={p.url}>{p.name}</a>
+          <div class="mf-meta"><span>{p.kind}</span><span>·</span><span>{p.year}</span></div>
+          <p class="mf-research-summary">{p.desc}</p>
         </li>
       ))}
     </ul>
@@ -103,12 +104,20 @@ const research = (await getCollection("research")).sort(
     </ul>
   </article>
 
-  <!-- HonestAlexF LLC -->
-  <article class="mf-card" id="mf-llc">
+  <!-- Agent Team -->
+  <article class="mf-card" id="mf-agents">
     <header class="mf-card-h">
-      <h3>{llc.name}</h3>
+      <h3>Archive: the Agent Team (spring 2026)</h3>
+      <p class="mf-sub">Kept as a record. This is no longer how I work.</p>
     </header>
-    <p class="mf-llc-what">{llc.body}</p>
+    <ul class="mf-agent-list">
+      {agents.map((a) => (
+        <li>
+          <div class="mf-agent-name">{a.name} <span class="mf-agent-role">— {a.role}</span></div>
+          <p class="mf-agent-desc">{a.desc}</p>
+        </li>
+      ))}
+    </ul>
   </article>
 </div>
 
@@ -202,12 +211,6 @@ const research = (await getCollection("research")).sort(
   .mf-tool-rating { color: var(--accent); letter-spacing: 0.05em; }
   .mf-stars-empty { color: var(--accent-soft); }
   .mf-tool-notes { margin: 0.3rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
-
-  /* LLC */
-  .mf-llc-what { color: var(--ink-soft); }
-  .mf-llc-h { margin-top: 1.25rem !important; }
-  .mf-services li { padding: 0.5rem 0; border-bottom: 1px dashed var(--rule); }
-  .mf-services li:last-child { border-bottom: none; }
 
   /* Facts (key-value) */
   .mf-facts { margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }

@@ -1,0 +1,51 @@
+[
+  {
+    "name": "In your own hand",
+    "kind": "Game",
+    "year": "2026",
+    "url": "https://honestafblog.com/in-your-own-hand/",
+    "desc": "A first-person horror game about something you keep forgetting. It runs in the browser."
+  },
+  {
+    "name": "Glasshand",
+    "kind": "Game",
+    "year": "2026",
+    "url": "https://honestafblog.com/glasshand/",
+    "desc": "A two-player card game where you pay for cards by showing your opponent your hand. Send a friend the link to play."
+  },
+  {
+    "name": "Fresh Cards",
+    "kind": "AI research",
+    "year": "2026",
+    "url": "https://honestafblog.com/fresh-cards/",
+    "desc": "A card-game benchmark that tests whether AI models reason about rules or replay memorized strategy."
+  },
+  {
+    "name": "Handwritten Poker Net",
+    "kind": "AI research",
+    "year": "2026",
+    "url": "https://github.com/AlexanderFriedrichsen/handwritten-poker-net",
+    "desc": "A neural network with every weight written from the rules of poker, using no training labels. It scores 100% on the 1,000,000-hand UCI test set."
+  },
+  {
+    "name": "Handwritten Sentiment Net",
+    "kind": "AI research",
+    "year": "2026",
+    "url": "https://github.com/AlexanderFriedrichsen/handwritten-sentiment-net",
+    "desc": "The same idea tried on movie-review sentiment, with weights Claude wrote by judgment. It scored 51%, no better than chance, and the write-up says so."
+  },
+  {
+    "name": "Mental Magic for Cockatrice",
+    "kind": "Magic",
+    "year": "2026",
+    "url": "https://github.com/AlexanderFriedrichsen/cockatrice-mental-magic",
+    "desc": "A fork of the Cockatrice client that lets you cast any card as another card with the same mana cost."
+  },
+  {
+    "name": "MTG Skill Analyzer",
+    "kind": "Magic",
+    "year": "2026",
+    "url": "https://honestafblog.com/mtg-skill-analyzer/",
+    "desc": "Magic matchup win rates, adjusted for how strong the players were."
+  }
+]

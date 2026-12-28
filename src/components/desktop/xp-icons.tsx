@@ -106,7 +106,7 @@ export function DesktopGlyph({ kind, small = false }: Props) {
         </svg>
       );
     }
-    case "company": {
+    case "projects": {
       // Briefcase: classic XP "My Briefcase" shape, leather + brass clasp.
       return (
         <svg {...common}>
@@ -152,73 +152,6 @@ export function DesktopGlyph({ kind, small = false }: Props) {
             stroke="#6a4a00"
             strokeWidth="0.8"
           />
-        </svg>
-      );
-    }
-    case "agents": {
-      // Networked computers: two CRT monitors linked by a cable, XP
-      // "My Network Places" lineage.
-      return (
-        <svg {...common}>
-          <defs>
-            <linearGradient id="mon-screen" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#4aa8ff" />
-              <stop offset="1" stopColor="#0a2a6a" />
-            </linearGradient>
-            <linearGradient id="mon-case" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#f0f0ea" />
-              <stop offset="1" stopColor="#a8a89a" />
-            </linearGradient>
-          </defs>
-          {/* cable link */}
-          <path
-            d="M10 22c6 6 12 6 18 0"
-            fill="none"
-            stroke="#2a2a2a"
-            strokeWidth="1"
-          />
-          {/* back monitor */}
-          <rect
-            x="14"
-            y="4"
-            width="18"
-            height="14"
-            rx="1"
-            fill="url(#mon-case)"
-            stroke="#3a3a2a"
-            strokeWidth="1"
-          />
-          <rect
-            x="16"
-            y="6"
-            width="14"
-            height="9"
-            fill="url(#mon-screen)"
-            stroke="#0a1a3a"
-            strokeWidth="0.8"
-          />
-          <rect x="20" y="18" width="6" height="2" fill="#a8a89a" />
-          {/* front monitor */}
-          <rect
-            x="3"
-            y="14"
-            width="18"
-            height="14"
-            rx="1"
-            fill="url(#mon-case)"
-            stroke="#3a3a2a"
-            strokeWidth="1"
-          />
-          <rect
-            x="5"
-            y="16"
-            width="14"
-            height="9"
-            fill="url(#mon-screen)"
-            stroke="#0a1a3a"
-            strokeWidth="0.8"
-          />
-          <rect x="9" y="28" width="6" height="2" fill="#a8a89a" />
         </svg>
       );
     }
@@ -275,6 +208,31 @@ export function DesktopGlyph({ kind, small = false }: Props) {
             />
             <path d="M19 23v-7a5 5 0 0 1 10 0v7z" fill="#ff8d6b" />
           </g>
+        </svg>
+      );
+    case "own-hand":
+      // Tally marks in blue pen on paper, same as the game's own icon.
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="30" height="30" rx="4" fill="#ddd6c4" stroke="#6b6350" />
+          <path
+            d="M10 10l1 17M15 10l-1 17M20 10l1 17M25 10l-1 17M7 25L29 13"
+            fill="none"
+            stroke="#23409a"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case "blog":
+      // Sheet of writing with a pencil across it.
+      return (
+        <svg {...common}>
+          <path d="M6 4h21v28H6z" fill="#fff" stroke="#4a6fa5" strokeWidth="1.2" />
+          <path d="M6 4h21v5H6z" fill="#3b7ddd" />
+          <path d="M10 14h13M10 18h13M10 22h8M10 26h6" stroke="#8a9bb5" strokeWidth="1.4" />
+          <path d="M18 27L29 15l4 3.5L22 31l-5 1.5z" fill="#f5b83d" stroke="#6a4a0a" strokeWidth="1" />
+          <path d="M18 27l4 4-5 1.5z" fill="#ffe3b3" stroke="#6a4a0a" strokeWidth="1" />
         </svg>
       );
     case "fate":
