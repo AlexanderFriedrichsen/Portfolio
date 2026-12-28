@@ -1053,34 +1053,185 @@
   scrollbar-width: auto;
 }
 
-/* ─── Research Vault: stub leaves + locked-preview notice ─────────────────
-   2026-04-15. Vault expanded to 40 entries (4 published, 36 stubs). Stubs
-   render with FileLockedSmall + a muted text colour so they read as "not
-   openable" in the rail. The locked preview block replaces the "Open full
-   article" link with an honest aside explaining the entry is local-only. */
-.xp-scope .tree-item--stub {
-  color: #707070;
+/* ─── Explorer layout: file list beside a preview (Research Vault, Blog) ─── */
+.xp-scope .explorer-window {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
-.xp-scope .tree-item--stub.selected {
-  color: inherit;
+.xp-scope .explorer {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 300px;
+  margin: 6px 0;
+  background: #fff;
+  border: 1px solid #7f9db9;
 }
-.xp-scope .preview-locked {
-  margin-top: 12px;
-  padding: 10px 12px;
-  background: #f4f4f2;
-  border-left: 3px solid #b0b0b0;
-  color: #555;
-  font-family: Tahoma, sans-serif;
-  font-size: 11px;
-  line-height: 1.5;
+.xp-scope .explorer-window .explorer {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0;
 }
-.xp-scope .preview-locked strong {
+.xp-scope .explorer .tree {
+  padding: 8px;
+  overflow: auto;
+  border-right: 1px solid #c9d3e0;
+}
+.xp-scope .explorer .tree ul {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.xp-scope .explorer .tree-group-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+}
+.xp-scope .explorer .tree-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px 6px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #000;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.xp-scope .explorer .tree-item svg {
+  flex: none;
+  margin-top: 1px;
+}
+.xp-scope .explorer .tree-item small {
   display: block;
-  margin-bottom: 4px;
-  color: #333;
+  font-size: 11px;
+  color: #555;
 }
-.xp-scope .preview-locked p {
-  margin: 0;
+.xp-scope .explorer .tree-item:hover {
+  background: #e4edfb;
+}
+.xp-scope .explorer .tree-item.selected {
+  background: #316ac5;
+  color: #fff;
+}
+.xp-scope .explorer .tree-item.selected small {
+  color: #fff;
+}
+.xp-scope .explorer .tree-item:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -2px;
+}
+.xp-scope .explorer .preview {
+  padding: 14px 18px;
+  overflow: auto;
+}
+.xp-scope .explorer .preview h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.xp-scope .explorer .meta {
+  margin-bottom: 12px;
+  color: #555;
+}
+.xp-scope .post-body {
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.xp-scope .post-body p,
+.xp-scope .post-body li {
   font-size: inherit;
   line-height: inherit;
+}
+.xp-scope .post-body :is(h1, h2, h3, h4) {
+  margin: 20px 0 6px;
+  font-size: 16px;
+}
+.xp-scope .post-body img {
+  max-width: 100%;
+  height: auto;
+}
+.xp-scope .post-body pre {
+  overflow-x: auto;
+  padding: 10px;
+  background: #f4f4f2;
+}
+.xp-scope .post-body table {
+  display: block;
+  overflow-x: auto;
+}
+
+.xp-scope .explorer .preview:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -3px;
+}
+
+/* ─── Agent Team (archived, shown in the Research Vault) ─── */
+.xp-scope .archive-note {
+  margin: 8px 0;
+  padding: 8px 12px;
+  background: #fffbe0;
+  border: 1px solid #b8a23c;
+}
+.xp-scope .agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.xp-scope .agent-card {
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid #7f9db9;
+}
+.xp-scope .agent-card h4 {
+  margin: 0;
+  font-size: 14px;
+}
+.xp-scope .agent-card .role {
+  color: #555;
+}
+.xp-scope .agent-card p {
+  margin: 6px 0 0;
+}
+
+/* ─── Projects ─── */
+.xp-scope .project-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 4px 14px;
+  background: #fff;
+  border: 1px solid #7f9db9;
+}
+.xp-scope .project-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #dfe5ee;
+}
+.xp-scope .project-list li:last-child {
+  border-bottom: 0;
+}
+.xp-scope .project-list a {
+  font-size: 14px;
+  font-weight: bold;
+}
+.xp-scope .project-meta {
+  margin-left: 8px;
+  color: #555;
+}
+.xp-scope .project-list p {
+  margin: 3px 0 0;
+}
+
+/* Six rows of icons don't fit above the taskbar on a short laptop screen. */
+@media (max-height: 740px) {
+  .xp-scope .desk-icons {
+    grid-template-columns: repeat(3, 76px);
+  }
 }

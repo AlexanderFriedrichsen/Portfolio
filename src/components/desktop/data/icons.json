@@ -6,22 +6,31 @@
     "iconKey": "user"
   },
   {
+    "id": "resume",
+    "label": "Resume",
+    "kind": "link",
+    "href": "/Portfolio/resume/",
+    "external": true,
+    "extBadge": true,
+    "iconKey": "resume"
+  },
+  {
+    "id": "projects",
+    "label": "Projects",
+    "kind": "window",
+    "iconKey": "projects"
+  },
+  {
+    "id": "blog",
+    "label": "Blog",
+    "kind": "window",
+    "iconKey": "blog"
+  },
+  {
     "id": "research-vault",
     "label": "Research Vault",
     "kind": "window",
     "iconKey": "folder"
-  },
-  {
-    "id": "llc",
-    "label": "HonestAlexF LLC",
-    "kind": "window",
-    "iconKey": "company"
-  },
-  {
-    "id": "agent-team",
-    "label": "Agent Team",
-    "kind": "window",
-    "iconKey": "agents"
   },
   {
     "id": "mtg-analyzer",
@@ -42,6 +51,15 @@
     "iconKey": "glasshand"
   },
   {
+    "id": "own-hand",
+    "label": "In your own hand",
+    "kind": "link",
+    "href": "https://honestafblog.com/in-your-own-hand/",
+    "external": true,
+    "extBadge": true,
+    "iconKey": "own-hand"
+  },
+  {
     "id": "fate",
     "label": "Fate",
     "kind": "window",
@@ -52,14 +70,5 @@
     "label": "World of Warcraft",
     "kind": "window",
     "iconKey": "wow"
-  },
-  {
-    "id": "resume",
-    "label": "Resume",
-    "kind": "link",
-    "href": "/Portfolio/resume/",
-    "external": true,
-    "extBadge": true,
-    "iconKey": "resume"
   }
 ]
